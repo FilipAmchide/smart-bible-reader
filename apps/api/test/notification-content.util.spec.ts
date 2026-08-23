@@ -15,4 +15,10 @@ describe("buildNotificationContent", () => {
     const content = buildNotificationContent("weekly_summary", { fullName: "Naomi" });
     expect(content.body).toContain("0 chapitre");
   });
+
+  it("propose une relance encourageante pour l'alerte d'inactivité, sans féliciter", () => {
+    const content = buildNotificationContent("inactivity_alert", { fullName: "Naomi", chaptersThisWeek: 0 });
+    expect(content.body).toContain("Naomi");
+    expect(content.body.toLowerCase()).not.toContain("continuez ainsi");
+  });
 });

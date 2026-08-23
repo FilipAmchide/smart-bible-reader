@@ -17,7 +17,7 @@ export class NotificationLog {
   @Prop({
     type: String,
     required: true,
-    enum: ["daily_reminder", "late_alert", "weekly_summary", "milestone", "broadcast"],
+    enum: ["daily_reminder", "late_alert", "weekly_summary", "inactivity_alert", "milestone", "broadcast"],
     index: true,
   })
   type!: NotificationType;

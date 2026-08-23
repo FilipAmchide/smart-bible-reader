@@ -9,9 +9,6 @@ function makeConfigService(overrides: Partial<AppConfig["sms"]["orange"]> = {}):
   const app: Pick<AppConfig, "sms" | "email"> = {
     sms: {
       transport: "orange",
-      accountSid: "",
-      authToken: "",
-      fromNumber: "",
       orange: {
         clientId: "client-id",
         clientSecret: "client-secret",

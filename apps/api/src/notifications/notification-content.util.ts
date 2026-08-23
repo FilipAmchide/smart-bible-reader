@@ -37,6 +37,15 @@ export function buildNotificationContent(
         subject: "Votre semaine de lecture",
         body: `${ctx.fullName}, vous avez lu ${ctx.chaptersThisWeek ?? 0} chapitre(s) cette semaine. Continuez ainsi !`,
       };
+    // Variante du résumé hebdomadaire quand l'utilisateur n'a rien lu du
+    // tout cette semaine (chaptersThisWeek === 0) : le scheduler bascule sur
+    // ce type plutôt que "weekly_summary" pour éviter de féliciter une
+    // inactivité complète (voir notifications-scheduler.service.ts).
+    case "inactivity_alert":
+      return {
+        subject: "On ne vous a pas vu cette semaine",
+        body: `${ctx.fullName}, vous n'avez lu aucun chapitre cette semaine. Reprenez la lecture dès aujourd'hui, ou créez un nouveau plan de lecture pour vous aider à rester régulier.`,
+      };
     case "milestone":
       return {
         subject: "Étape franchie !",

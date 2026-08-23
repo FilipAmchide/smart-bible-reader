@@ -238,6 +238,7 @@ export type NotificationType =
   | "daily_reminder"
   | "late_alert"
   | "weekly_summary"
+  | "inactivity_alert"
   | "milestone"
   | "broadcast";
 

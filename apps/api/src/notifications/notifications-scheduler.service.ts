@@ -64,8 +64,15 @@ export class NotificationsSchedulerService {
     const alreadySentToday = new Set(
       recentLogs.filter((l) => localDateString(l.sentAt, user.timezone) === todayLocalStr).map((l) => l.type),
     );
+    // "inactivity_alert" est la variante envoyée à la place de "weekly_summary"
+    // quand l'utilisateur n'a rien lu (voir plus bas) : l'un ou l'autre compte
+    // comme "créneau hebdomadaire déjà honoré cette semaine".
     const alreadySentThisWeek = new Set<NotificationType>(
-      recentLogs.some((l) => l.type === "weekly_summary" && now.getTime() - l.sentAt.getTime() < WEEK_MS)
+      recentLogs.some(
+        (l) =>
+          (l.type === "weekly_summary" || l.type === "inactivity_alert") &&
+          now.getTime() - l.sentAt.getTime() < WEEK_MS,
+      )
         ? (["weekly_summary"] as const)
         : [],
     );
@@ -81,12 +88,14 @@ export class NotificationsSchedulerService {
     });
 
     for (const type of due) {
-      const content = buildNotificationContent(type, {
-        fullName: user.fullName,
-        chaptersThisWeek:
-          type === "weekly_summary" ? await this.countChaptersReadSince(user, now, WEEK_MS) : undefined,
-      });
-      await this.dispatchService.dispatch(user, type, content, now);
+      const chaptersThisWeek =
+        type === "weekly_summary" ? await this.countChaptersReadSince(user, now, WEEK_MS) : undefined;
+      // Un résumé à 0 chapitre féliciterait une semaine sans aucune lecture ;
+      // on envoie plutôt une relance dédiée dans ce cas.
+      const effectiveType = type === "weekly_summary" && chaptersThisWeek === 0 ? "inactivity_alert" : type;
+
+      const content = buildNotificationContent(effectiveType, { fullName: user.fullName, chaptersThisWeek });
+      await this.dispatchService.dispatch(user, effectiveType, content, now);
     }
   }
 
