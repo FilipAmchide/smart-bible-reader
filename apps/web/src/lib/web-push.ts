@@ -5,6 +5,12 @@ const VAPID_PUBLIC_KEY = process.env.NEXT_PUBLIC_VAPID_PUBLIC_KEY ?? "";
 export function isPushSupported(): boolean {
   return (
     typeof window !== "undefined" &&
+    // Le Push API exige un contexte sécurisé (https:, ou http://localhost) —
+    // sans ce garde-fou, "serviceWorker"/"PushManager" peuvent rester exposés
+    // par le navigateur sur une origine non sécurisée (ex. http://192.168.x.x
+    // en dev sur un téléphone) alors que `register()`/`subscribe()` y échouent
+    // toujours, avec une erreur cryptique plutôt qu'un "non pris en charge".
+    window.isSecureContext &&
     "serviceWorker" in navigator &&
     "PushManager" in window &&
     VAPID_PUBLIC_KEY.length > 0

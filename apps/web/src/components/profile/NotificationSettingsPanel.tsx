@@ -62,8 +62,13 @@ export function NotificationSettingsPanel({
         setPushEnabled(true);
         set("webPushEnabled", true);
       }
-    } catch {
-      setError(t("errors.genericError"));
+    } catch (err) {
+      // Erreur navigateur brute (permission refusée, contexte non sécurisé,
+      // clé VAPID absente…), pas un code d'erreur API — pas de clé i18n
+      // stable à mapper dessus, donc affichée telle quelle en complément du
+      // message générique pour rester diagnosticable.
+      const detail = err instanceof Error ? err.message : String(err);
+      setError(`${t("errors.genericError")} (${detail})`);
     } finally {
       setPushBusy(false);
     }
