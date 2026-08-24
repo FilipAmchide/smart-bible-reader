@@ -55,6 +55,36 @@ export default function DashboardPage() {
         />
       </div>
 
+      <section className="space-y-3">
+        <div className="flex items-center justify-between">
+          <h2 className="text-sm font-semibold uppercase tracking-wide text-slate-500">
+            {t("dashboard.evaluationSection")}
+          </h2>
+          <Link href="/evaluation" className="text-sm text-accent">
+            {t("evaluation.title")}
+          </Link>
+        </div>
+        <div className="grid grid-cols-3 gap-2">
+          <StatCard
+            label={t("dashboard.prayerTimeWeek")}
+            value={
+              summary.evaluationWeek.prayerTimeSeconds > 0
+                ? formatDurationCompact(summary.evaluationWeek.prayerTimeSeconds)
+                : "—"
+            }
+          />
+          <StatCard
+            label={t("dashboard.meditationTimeWeek")}
+            value={
+              summary.evaluationWeek.meditationTimeSeconds > 0
+                ? formatDurationCompact(summary.evaluationWeek.meditationTimeSeconds)
+                : "—"
+            }
+          />
+          <StatCard label={t("dashboard.evangelismDaysWeek")} value={summary.evaluationWeek.evangelismDays} />
+        </div>
+      </section>
+
       <section className="space-y-2">
         <h2 className="text-sm font-semibold uppercase tracking-wide text-slate-500">{t("dashboard.activity")}</h2>
         <div className="flex h-24 items-end gap-[2px] rounded-xl border border-slate-200 p-3">

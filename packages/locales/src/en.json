@@ -21,6 +21,7 @@
     "profile": "Profile",
     "plans": "Plans",
     "dashboard": "Dashboard",
+    "evaluation": "Evaluation",
     "logout": "Log out"
   },
   "auth": {
@@ -168,7 +169,11 @@
     "activePlans": "Active plans",
     "pastPlans": "Plan history",
     "noPlans": "No plans yet.",
-    "createFirstPlan": "Create my first plan"
+    "createFirstPlan": "Create my first plan",
+    "evaluationSection": "Evaluation sheet (this week)",
+    "prayerTimeWeek": "Prayer time",
+    "meditationTimeWeek": "Meditation time",
+    "evangelismDaysWeek": "Evangelism days"
   },
   "notifications": {
     "title": "Notifications",
@@ -270,6 +275,56 @@
         "bible_version_create": "Created a Bible version",
         "bible_version_update": "Updated a Bible version"
       }
+    }
+  },
+  "evaluation": {
+    "title": "Disciple evaluation sheet",
+    "period": "Week of {start} to {end}",
+    "weekOf": "Week of {start} to {end}",
+    "readOnlyNotice": "This week is over — the sheet is now read-only.",
+    "historyLink": "History",
+    "historyTitle": "Sheet history",
+    "historyEmpty": "No sheet yet.",
+    "backToCurrent": "Back to the current week",
+    "items": {
+      "meditation": "Meditation",
+      "bible_reading": "Bible reading",
+      "christian_literature": "Christian literature",
+      "private_prayer": "Private prayer",
+      "group_prayer": "Group prayer",
+      "fasting": "Fasting",
+      "retreat": "Retreat",
+      "evangelism": "Evangelism",
+      "visits_to_brethren": "Visits to brethren",
+      "giving_to_god": "Giving to God",
+      "giving_to_brethren": "Giving to brethren",
+      "study": "Study",
+      "discipleship_meeting": "Discipleship meeting attendance",
+      "sunday_service": "Sunday service attendance"
+    },
+    "weekdaysShort": {
+      "mon": "Mon",
+      "tue": "Tue",
+      "wed": "Wed",
+      "thu": "Thu",
+      "fri": "Fri",
+      "sat": "Sat",
+      "sun": "Sun"
+    },
+    "form": {
+      "hours": "Hours",
+      "minutes": "Minutes",
+      "hoursShort": "h",
+      "minutesShort": "min",
+      "textPlaceholder": "—",
+      "bookTitle": "Title of the Christian book read",
+      "saving": "Saving…",
+      "save": "Save",
+      "saved": "Saved ✓"
+    },
+    "export": {
+      "pdf": "Download as PDF",
+      "downloading": "Downloading…"
     }
   },
   "errors": {

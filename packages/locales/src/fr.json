@@ -21,6 +21,7 @@
     "profile": "Profil",
     "plans": "Plans",
     "dashboard": "Tableau de bord",
+    "evaluation": "Évaluation",
     "logout": "Se déconnecter"
   },
   "auth": {
@@ -168,7 +169,11 @@
     "activePlans": "Plans en cours",
     "pastPlans": "Historique des plans",
     "noPlans": "Aucun plan pour l'instant.",
-    "createFirstPlan": "Créer mon premier plan"
+    "createFirstPlan": "Créer mon premier plan",
+    "evaluationSection": "Fiche d'évaluation (semaine en cours)",
+    "prayerTimeWeek": "Temps de prière",
+    "meditationTimeWeek": "Temps de méditation",
+    "evangelismDaysWeek": "Jours d'évangélisation"
   },
   "notifications": {
     "title": "Notifications",
@@ -270,6 +275,56 @@
         "bible_version_create": "Création d'une version biblique",
         "bible_version_update": "Modification d'une version biblique"
       }
+    }
+  },
+  "evaluation": {
+    "title": "Fiche d'évaluation du disciple",
+    "period": "Semaine du {start} au {end}",
+    "weekOf": "Semaine du {start} au {end}",
+    "readOnlyNotice": "Semaine terminée — fiche en lecture seule.",
+    "historyLink": "Historique",
+    "historyTitle": "Historique des fiches",
+    "historyEmpty": "Aucune fiche pour l'instant.",
+    "backToCurrent": "Revenir à la semaine en cours",
+    "items": {
+      "meditation": "Méditation",
+      "bible_reading": "Lecture biblique",
+      "christian_literature": "Littérature chrétienne",
+      "private_prayer": "Prière seul",
+      "group_prayer": "Prière en groupe",
+      "fasting": "Jeûne",
+      "retreat": "Retraite",
+      "evangelism": "Évangélisation",
+      "visits_to_brethren": "Visites aux frères",
+      "giving_to_god": "Dons à Dieu",
+      "giving_to_brethren": "Dons aux frères",
+      "study": "Étude",
+      "discipleship_meeting": "Participation à la réunion de discipolat",
+      "sunday_service": "Participation au culte du dimanche"
+    },
+    "weekdaysShort": {
+      "mon": "Lun",
+      "tue": "Mar",
+      "wed": "Mer",
+      "thu": "Jeu",
+      "fri": "Ven",
+      "sat": "Sam",
+      "sun": "Dim"
+    },
+    "form": {
+      "hours": "Heures",
+      "minutes": "Minutes",
+      "hoursShort": "h",
+      "minutesShort": "min",
+      "textPlaceholder": "—",
+      "bookTitle": "Titre du livre chrétien lu",
+      "saving": "Enregistrement…",
+      "save": "Enregistrer",
+      "saved": "Enregistré ✓"
+    },
+    "export": {
+      "pdf": "Télécharger en PDF",
+      "downloading": "Téléchargement…"
     }
   },
   "errors": {

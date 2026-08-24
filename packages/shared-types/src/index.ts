@@ -212,6 +212,16 @@ export interface DashboardActivityPoint {
   chaptersRead: number;
 }
 
+/** Sommaire de la fiche d'évaluation du disciple pour la semaine en cours —
+ * 0 partout si l'utilisateur n'a pas encore ouvert sa fiche cette semaine. */
+export interface DiscipleEvaluationWeekSummary {
+  /** Prière seul + prière en groupe cumulées, semaine en cours. */
+  prayerTimeSeconds: number;
+  meditationTimeSeconds: number;
+  /** Nombre de jours (0-7) où le champ "Évangélisation" a été renseigné cette semaine. */
+  evangelismDays: number;
+}
+
 export interface DashboardSummary {
   streak: StreakInfo;
   totalChaptersRead: number;
@@ -226,6 +236,7 @@ export interface DashboardSummary {
   activity: DashboardActivityPoint[];
   activePlans: ReadingPlanSummary[];
   pastPlans: ReadingPlanSummary[];
+  evaluationWeek: DiscipleEvaluationWeekSummary;
 }
 
 // ---------------------------------------------------------------------------
@@ -319,4 +330,73 @@ export interface BroadcastRequest {
 
 export interface BroadcastResult {
   recipientCount: number;
+}
+
+// ---------------------------------------------------------------------------
+// Fiche d'évaluation du disciple
+// ---------------------------------------------------------------------------
+
+/** Les 14 points de la fiche papier, dans l'ordre imprimé (1 à 14). */
+export const DISCIPLE_EVALUATION_ITEMS = [
+  "meditation",
+  "bible_reading",
+  "christian_literature",
+  "private_prayer",
+  "group_prayer",
+  "fasting",
+  "retreat",
+  "evangelism",
+  "visits_to_brethren",
+  "giving_to_god",
+  "giving_to_brethren",
+  "study",
+  "discipleship_meeting",
+  "sunday_service",
+] as const;
+
+export type DiscipleEvaluationItem = (typeof DISCIPLE_EVALUATION_ITEMS)[number];
+
+export type DiscipleEvaluationItemType = "duration" | "text";
+
+/** Type de saisie par item — figé par la fiche papier (points 1, 3, 4, 5 :
+ * heures/minutes ; le reste, y compris "Dons aux frères" (point 11) : texte
+ * libre). Source unique partagée entre le front et l'API pour que la règle
+ * ne diverge jamais d'un côté. */
+export const DISCIPLE_EVALUATION_ITEM_TYPES: Record<DiscipleEvaluationItem, DiscipleEvaluationItemType> = {
+  meditation: "duration",
+  bible_reading: "text",
+  christian_literature: "duration",
+  private_prayer: "duration",
+  group_prayer: "duration",
+  fasting: "text",
+  retreat: "text",
+  evangelism: "text",
+  visits_to_brethren: "text",
+  giving_to_god: "text",
+  giving_to_brethren: "text",
+  study: "text",
+  discipleship_meeting: "text",
+  sunday_service: "text",
+};
+
+export interface DailyEvaluationView {
+  date: string; // "YYYY-MM-DD"
+  /** Secondes — uniquement renseigné pour les items de type "duration". */
+  durations: Partial<Record<DiscipleEvaluationItem, number>>;
+  /** Uniquement renseigné pour les items de type "text". */
+  texts: Partial<Record<DiscipleEvaluationItem, string>>;
+}
+
+export interface DiscipleEvaluationSummary {
+  weekStartDate: string; // lundi, "YYYY-MM-DD"
+  weekEndDate: string; // dimanche
+  year: number;
+}
+
+export interface DiscipleEvaluationView extends DiscipleEvaluationSummary {
+  days: DailyEvaluationView[];
+  bookTitle?: string;
+  /** false pour une semaine passée : consultable mais plus modifiable — voir
+   * la note sur la fenêtre d'édition dans disciple-evaluations.service.ts. */
+  editable: boolean;
 }

@@ -13,6 +13,7 @@ import { DevicesModule } from "./devices/devices.module";
 import { NotificationsModule } from "./notifications/notifications.module";
 import { DashboardModule } from "./dashboard/dashboard.module";
 import { AdminModule } from "./admin/admin.module";
+import { DiscipleEvaluationsModule } from "./disciple-evaluations/disciple-evaluations.module";
 
 @Module({
   imports: [
@@ -28,6 +29,7 @@ import { AdminModule } from "./admin/admin.module";
     NotificationsModule,
     DashboardModule,
     AdminModule,
+    DiscipleEvaluationsModule,
   ],
   providers: [{ provide: APP_GUARD, useClass: ThrottlerGuard }],
 })

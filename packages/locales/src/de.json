@@ -21,6 +21,7 @@
     "profile": "Profil",
     "plans": "Pläne",
     "dashboard": "Übersicht",
+    "evaluation": "Auswertung",
     "logout": "Abmelden"
   },
   "auth": {
@@ -168,7 +169,11 @@
     "activePlans": "Laufende Pläne",
     "pastPlans": "Planverlauf",
     "noPlans": "Noch keine Pläne.",
-    "createFirstPlan": "Meinen ersten Plan erstellen"
+    "createFirstPlan": "Meinen ersten Plan erstellen",
+    "evaluationSection": "Auswertungsbogen (aktuelle Woche)",
+    "prayerTimeWeek": "Gebetszeit",
+    "meditationTimeWeek": "Meditationszeit",
+    "evangelismDaysWeek": "Tage mit Evangelisation"
   },
   "notifications": {
     "title": "Benachrichtigungen",
@@ -270,6 +275,56 @@
         "bible_version_create": "Bibelversion erstellt",
         "bible_version_update": "Bibelversion geändert"
       }
+    }
+  },
+  "evaluation": {
+    "title": "Jüngerschafts-Auswertungsbogen",
+    "period": "Woche vom {start} bis {end}",
+    "weekOf": "Woche vom {start} bis {end}",
+    "readOnlyNotice": "Diese Woche ist beendet — der Bogen ist nur noch lesbar.",
+    "historyLink": "Verlauf",
+    "historyTitle": "Verlauf der Bögen",
+    "historyEmpty": "Noch kein Bogen vorhanden.",
+    "backToCurrent": "Zurück zur aktuellen Woche",
+    "items": {
+      "meditation": "Meditation",
+      "bible_reading": "Bibellesung",
+      "christian_literature": "Christliche Literatur",
+      "private_prayer": "Persönliches Gebet",
+      "group_prayer": "Gemeinsames Gebet",
+      "fasting": "Fasten",
+      "retreat": "Freizeit/Rückzug",
+      "evangelism": "Evangelisation",
+      "visits_to_brethren": "Besuche bei Geschwistern",
+      "giving_to_god": "Gaben an Gott",
+      "giving_to_brethren": "Gaben an Geschwister",
+      "study": "Studium",
+      "discipleship_meeting": "Teilnahme am Jüngerschaftstreffen",
+      "sunday_service": "Teilnahme am Sonntagsgottesdienst"
+    },
+    "weekdaysShort": {
+      "mon": "Mo",
+      "tue": "Di",
+      "wed": "Mi",
+      "thu": "Do",
+      "fri": "Fr",
+      "sat": "Sa",
+      "sun": "So"
+    },
+    "form": {
+      "hours": "Stunden",
+      "minutes": "Minuten",
+      "hoursShort": "Std",
+      "minutesShort": "Min",
+      "textPlaceholder": "—",
+      "bookTitle": "Titel des gelesenen christlichen Buchs",
+      "saving": "Wird gespeichert…",
+      "save": "Speichern",
+      "saved": "Gespeichert ✓"
+    },
+    "export": {
+      "pdf": "Als PDF herunterladen",
+      "downloading": "Wird heruntergeladen…"
     }
   },
   "errors": {

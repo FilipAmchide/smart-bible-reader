@@ -9,6 +9,7 @@ import { tokenStore } from "@/lib/api-client";
 const TABS = [
   { href: "/dashboard", key: "dashboard", icon: "📊" },
   { href: "/plans", key: "plans", icon: "📖" },
+  { href: "/evaluation", key: "evaluation", icon: "✅" },
   { href: "/profile", key: "profile", icon: "👤" },
 ] as const;
 

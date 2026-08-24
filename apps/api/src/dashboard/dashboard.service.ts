@@ -2,12 +2,20 @@ import { Injectable } from "@nestjs/common";
 import { InjectModel } from "@nestjs/mongoose";
 import { Model } from "mongoose";
 import { bibleBooks } from "@sbr/bible-data";
-import type { DashboardActivityPoint, DashboardSummary, ReadingPlanSummary } from "@sbr/shared-types";
+import type {
+  DashboardActivityPoint,
+  DashboardSummary,
+  DiscipleEvaluationWeekSummary,
+  ReadingPlanSummary,
+} from "@sbr/shared-types";
+import { currentWeekStart } from "../disciple-evaluations/week.util";
+import { DiscipleEvaluation, type DiscipleEvaluationDocument } from "../disciple-evaluations/schemas/disciple-evaluation.schema";
 import { addDaysUTC, formatDateOnly, todayUTC } from "../reading-plans/date-only.util";
 import { buildLogsByPlan, toReadingPlanSummary } from "../reading-plans/reading-plan-summary.util";
 import { effectiveEntryStatus } from "../reading-plans/schedule-status.util";
 import { ReadingLog, type ReadingLogDocument } from "../reading-plans/schemas/reading-log.schema";
 import { ReadingPlan, type ReadingPlanDocument } from "../reading-plans/schemas/reading-plan.schema";
+import { User, type UserDocument } from "../users/schemas/user.schema";
 import { computeStreak } from "./streak.util";
 
 const TESTAMENT_BY_BOOK = new Map(bibleBooks.map((b) => [b.code, b.testament]));
@@ -18,12 +26,15 @@ export class DashboardService {
   constructor(
     @InjectModel(ReadingPlan.name) private readonly planModel: Model<ReadingPlanDocument>,
     @InjectModel(ReadingLog.name) private readonly logModel: Model<ReadingLogDocument>,
+    @InjectModel(User.name) private readonly userModel: Model<UserDocument>,
+    @InjectModel(DiscipleEvaluation.name) private readonly evalModel: Model<DiscipleEvaluationDocument>,
   ) {}
 
   async getSummary(userId: string): Promise<DashboardSummary> {
-    const [plans, logs] = await Promise.all([
+    const [plans, logs, user] = await Promise.all([
       this.planModel.find({ userId }).sort({ createdAt: -1 }),
       this.logModel.find({ userId }),
+      this.userModel.findById(userId),
     ]);
 
     const today = todayUTC();
@@ -55,6 +66,7 @@ export class DashboardService {
     }
 
     const activity = this.buildActivity(logs, today);
+    const evaluationWeek = await this.buildEvaluationWeekSummary(userId, user?.timezone ?? "UTC");
 
     const logsByPlan = buildLogsByPlan(logs);
     const toSummary = (plan: ReadingPlanDocument): ReadingPlanSummary =>
@@ -71,7 +83,28 @@ export class DashboardService {
       activity,
       activePlans: plans.filter((p) => p.status === "active").map(toSummary),
       pastPlans: plans.filter((p) => p.status !== "active").map(toSummary),
+      evaluationWeek,
     };
+  }
+
+  /** Lit directement le schéma `disciple_evaluations` (comme `planModel`/`logModel`
+   * ci-dessus pour les plans) plutôt que de passer par DiscipleEvaluationsService —
+   * même style que le reste de ce service : un agrégat en lecture seule, pas
+   * d'écriture, donc pas besoin de la logique de fenêtre d'édition du service. */
+  private async buildEvaluationWeekSummary(userId: string, timezone: string): Promise<DiscipleEvaluationWeekSummary> {
+    const weekStartDate = currentWeekStart(new Date(), timezone);
+    const doc = await this.evalModel.findOne({ userId, weekStartDate });
+    if (!doc) return { prayerTimeSeconds: 0, meditationTimeSeconds: 0, evangelismDays: 0 };
+
+    let prayerTimeSeconds = 0;
+    let meditationTimeSeconds = 0;
+    let evangelismDays = 0;
+    for (const day of doc.days) {
+      prayerTimeSeconds += (day.durations.private_prayer ?? 0) + (day.durations.group_prayer ?? 0);
+      meditationTimeSeconds += day.durations.meditation ?? 0;
+      if ((day.texts.evangelism ?? "").trim().length > 0) evangelismDays += 1;
+    }
+    return { prayerTimeSeconds, meditationTimeSeconds, evangelismDays };
   }
 
   private buildActivity(logs: ReadingLogDocument[], today: ReturnType<typeof todayUTC>): DashboardActivityPoint[] {

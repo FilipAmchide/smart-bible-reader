@@ -7,6 +7,9 @@ import type {
   BroadcastRequest,
   BroadcastResult,
   DashboardSummary,
+  DiscipleEvaluationItem,
+  DiscipleEvaluationSummary,
+  DiscipleEvaluationView,
   Language,
   NotificationChannel,
   NotificationSettings,
@@ -277,6 +280,39 @@ export const api = {
   // -- Dashboard (phase 3) -------------------------------------------------
 
   getDashboard: () => request<DashboardSummary>("/dashboard", { auth: true }),
+
+  // -- Fiche d'évaluation du disciple ---------------------------------------
+
+  getCurrentEvaluation: () => request<DiscipleEvaluationView>("/disciple-evaluations/current", { auth: true }),
+
+  listEvaluations: () => request<DiscipleEvaluationSummary[]>("/disciple-evaluations", { auth: true }),
+
+  getEvaluation: (weekStartDate: string) =>
+    request<DiscipleEvaluationView>(`/disciple-evaluations/${weekStartDate}`, { auth: true }),
+
+  updateEvaluationDay: (
+    weekStartDate: string,
+    date: string,
+    payload: {
+      durations?: Partial<Record<DiscipleEvaluationItem, { hours: number; minutes: number }>>;
+      texts?: Partial<Record<DiscipleEvaluationItem, string>>;
+    },
+  ) =>
+    request<DiscipleEvaluationView>(`/disciple-evaluations/${weekStartDate}/days/${date}`, {
+      method: "PATCH",
+      body: payload,
+      auth: true,
+    }),
+
+  updateEvaluationWeekNotes: (weekStartDate: string, payload: { bookTitle?: string }) =>
+    request<DiscipleEvaluationView>(`/disciple-evaluations/${weekStartDate}`, {
+      method: "PATCH",
+      body: payload,
+      auth: true,
+    }),
+
+  exportEvaluationPdf: (weekStartDate: string, filename: string) =>
+    downloadFile(`/disciple-evaluations/${weekStartDate}/export/pdf`, filename),
 
   // -- Abonnements Web Push (phase 3) --------------------------------------
 

@@ -21,6 +21,7 @@
     "profile": "Perfil",
     "plans": "Planes",
     "dashboard": "Panel",
+    "evaluation": "Evaluación",
     "logout": "Cerrar sesión"
   },
   "auth": {
@@ -168,7 +169,11 @@
     "activePlans": "Planes en curso",
     "pastPlans": "Historial de planes",
     "noPlans": "Todavía no hay planes.",
-    "createFirstPlan": "Crear mi primer plan"
+    "createFirstPlan": "Crear mi primer plan",
+    "evaluationSection": "Ficha de evaluación (semana actual)",
+    "prayerTimeWeek": "Tiempo de oración",
+    "meditationTimeWeek": "Tiempo de meditación",
+    "evangelismDaysWeek": "Días de evangelización"
   },
   "notifications": {
     "title": "Notificaciones",
@@ -270,6 +275,56 @@
         "bible_version_create": "Creó una versión bíblica",
         "bible_version_update": "Modificó una versión bíblica"
       }
+    }
+  },
+  "evaluation": {
+    "title": "Ficha de evaluación del discípulo",
+    "period": "Semana del {start} al {end}",
+    "weekOf": "Semana del {start} al {end}",
+    "readOnlyNotice": "Semana finalizada — ficha en solo lectura.",
+    "historyLink": "Historial",
+    "historyTitle": "Historial de fichas",
+    "historyEmpty": "Aún no hay ninguna ficha.",
+    "backToCurrent": "Volver a la semana actual",
+    "items": {
+      "meditation": "Meditación",
+      "bible_reading": "Lectura bíblica",
+      "christian_literature": "Literatura cristiana",
+      "private_prayer": "Oración a solas",
+      "group_prayer": "Oración en grupo",
+      "fasting": "Ayuno",
+      "retreat": "Retiro",
+      "evangelism": "Evangelización",
+      "visits_to_brethren": "Visitas a los hermanos",
+      "giving_to_god": "Ofrendas a Dios",
+      "giving_to_brethren": "Ofrendas a los hermanos",
+      "study": "Estudio",
+      "discipleship_meeting": "Participación en la reunión de discipulado",
+      "sunday_service": "Participación en el culto dominical"
+    },
+    "weekdaysShort": {
+      "mon": "Lun",
+      "tue": "Mar",
+      "wed": "Mié",
+      "thu": "Jue",
+      "fri": "Vie",
+      "sat": "Sáb",
+      "sun": "Dom"
+    },
+    "form": {
+      "hours": "Horas",
+      "minutes": "Minutos",
+      "hoursShort": "h",
+      "minutesShort": "min",
+      "textPlaceholder": "—",
+      "bookTitle": "Título del libro cristiano leído",
+      "saving": "Guardando…",
+      "save": "Guardar",
+      "saved": "Guardado ✓"
+    },
+    "export": {
+      "pdf": "Descargar en PDF",
+      "downloading": "Descargando…"
     }
   },
   "errors": {

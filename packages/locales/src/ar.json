@@ -21,6 +21,7 @@
     "profile": "الملف الشخصي",
     "plans": "الخطط",
     "dashboard": "لوحة التحكم",
+    "evaluation": "التقييم",
     "logout": "تسجيل الخروج"
   },
   "auth": {
@@ -168,7 +169,11 @@
     "activePlans": "الخطط الجارية",
     "pastPlans": "سجلّ الخطط",
     "noPlans": "لا توجد خطط حتى الآن.",
-    "createFirstPlan": "إنشاء أول خطة لي"
+    "createFirstPlan": "إنشاء أول خطة لي",
+    "evaluationSection": "استمارة التقييم (الأسبوع الحالي)",
+    "prayerTimeWeek": "مدة الصلاة",
+    "meditationTimeWeek": "مدة التأمل",
+    "evangelismDaysWeek": "أيام التبشير"
   },
   "notifications": {
     "title": "الإشعارات",
@@ -270,6 +275,56 @@
         "bible_version_create": "إنشاء إصدار كتاب مقدس",
         "bible_version_update": "تعديل إصدار كتاب مقدس"
       }
+    }
+  },
+  "evaluation": {
+    "title": "استمارة تقييم التلميذ",
+    "period": "الأسبوع من {start} إلى {end}",
+    "weekOf": "الأسبوع من {start} إلى {end}",
+    "readOnlyNotice": "انتهى هذا الأسبوع — الاستمارة للقراءة فقط الآن.",
+    "historyLink": "السجل",
+    "historyTitle": "سجل الاستمارات",
+    "historyEmpty": "لا توجد استمارة بعد.",
+    "backToCurrent": "العودة إلى الأسبوع الحالي",
+    "items": {
+      "meditation": "التأمل",
+      "bible_reading": "قراءة الكتاب المقدس",
+      "christian_literature": "الأدب المسيحي",
+      "private_prayer": "الصلاة الفردية",
+      "group_prayer": "الصلاة الجماعية",
+      "fasting": "الصوم",
+      "retreat": "الخلوة الروحية",
+      "evangelism": "التبشير",
+      "visits_to_brethren": "زيارة الإخوة",
+      "giving_to_god": "العطاء لله",
+      "giving_to_brethren": "العطاء للإخوة",
+      "study": "الدراسة",
+      "discipleship_meeting": "المشاركة في اجتماع التلمذة",
+      "sunday_service": "المشاركة في عبادة الأحد"
+    },
+    "weekdaysShort": {
+      "mon": "إثنين",
+      "tue": "ثلاثاء",
+      "wed": "أربعاء",
+      "thu": "خميس",
+      "fri": "جمعة",
+      "sat": "سبت",
+      "sun": "أحد"
+    },
+    "form": {
+      "hours": "ساعات",
+      "minutes": "دقائق",
+      "hoursShort": "س",
+      "minutesShort": "د",
+      "textPlaceholder": "—",
+      "bookTitle": "عنوان الكتاب المسيحي المقروء",
+      "saving": "جارٍ الحفظ…",
+      "save": "حفظ",
+      "saved": "تم الحفظ ✓"
+    },
+    "export": {
+      "pdf": "تنزيل بصيغة PDF",
+      "downloading": "جارٍ التنزيل…"
     }
   },
   "errors": {
